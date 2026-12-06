@@ -9,6 +9,12 @@ from mitmproxy import certs
 from mitmproxy.options import CONF_BASENAME, CONF_DIR, KEY_SIZE
 
 
+def _configure_console() -> None:
+    for stream in (sys.stdin, sys.stdout, sys.stderr):
+        if stream is not None and hasattr(stream, "reconfigure"):
+            stream.reconfigure(encoding="utf-8", errors="replace")
+
+
 def _ca_certificate() -> tuple[Path, str]:
     conf_dir = Path(os.path.expanduser(CONF_DIR))
     store = certs.CertStore.from_store(
@@ -98,6 +104,8 @@ def _remove_certificate() -> None:
 
 
 def main() -> None:
+    _configure_console()
+
     if sys.argv[1:] == ["--remove-certificate"]:
         _remove_certificate()
         return
