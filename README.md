@@ -56,6 +56,12 @@ pip install mitmproxy
 
 > ⚠️ **重要**：由于工具需要访问底层网络接口，**必须以管理员身份**运行命令提示符或 PowerShell。
 
+#### 使用独立版 EXE
+
+在 GitHub 仓库的 **Actions → Build language helper** 中下载 `ValorantLanguageHelper-windows` 构建产物并解压，右键 `ValorantLanguageHelper.exe` 选择“以管理员身份运行”，然后打开游戏登录器。该版本已包含 Python 和 mitmproxy，无需另外安装；首次使用仍需按下方步骤手动配置 mitmproxy 根证书。EXE 不会自动安装或信任证书。
+
+> 构建产物由 Windows CI 生成。首次使用前请确认下载来源为本项目仓库，并遵守游戏服务条款。
+
 1.  以管理员身份打开命令行。
 2.  进入存放脚本文件的目录。
 3.  执行以下命令启动代理：
