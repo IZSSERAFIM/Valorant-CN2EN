@@ -3,11 +3,6 @@ from pathlib import Path
 import subprocess
 import sys
 
-from cryptography import x509
-from cryptography.hazmat.primitives import hashes
-from mitmproxy import certs
-from mitmproxy.options import CONF_BASENAME, CONF_DIR, KEY_SIZE
-
 
 def _configure_console() -> None:
     for stream in (sys.stdin, sys.stdout, sys.stderr):
@@ -16,6 +11,11 @@ def _configure_console() -> None:
 
 
 def _ca_certificate() -> tuple[Path, str]:
+    from cryptography import x509
+    from cryptography.hazmat.primitives import hashes
+    from mitmproxy import certs
+    from mitmproxy.options import CONF_BASENAME, CONF_DIR, KEY_SIZE
+
     conf_dir = Path(os.path.expanduser(CONF_DIR))
     store = certs.CertStore.from_store(
         path=conf_dir,
@@ -60,7 +60,13 @@ def _is_trusted(thumbprint: str) -> bool:
         return True
 
     output = f"{result.stdout}\n{result.stderr}"
-    if "0x80092004" in output or "CRYPT_E_NOT_FOUND" in output:
+    missing_certificate_errors = (
+        "0X80092004",
+        "CRYPT_E_NOT_FOUND",
+        "0X80090011",
+        "NTE_NOT_FOUND",
+    )
+    if any(error in output.upper() for error in missing_certificate_errors):
         return False
     raise RuntimeError(f"无法检查根证书存储：{output.strip()}")
 
@@ -86,6 +92,8 @@ def _ensure_trusted(cert_path: Path, thumbprint: str) -> None:
 
 
 def _remove_certificate() -> None:
+    from mitmproxy.options import CONF_BASENAME, CONF_DIR
+
     conf_dir = Path(os.path.expanduser(CONF_DIR))
     ca_file = conf_dir / f"{CONF_BASENAME}-ca.pem"
     if not ca_file.is_file():
