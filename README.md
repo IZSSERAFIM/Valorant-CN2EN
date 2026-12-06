@@ -58,7 +58,13 @@ pip install mitmproxy
 
 #### 使用独立版 EXE
 
-在 GitHub 仓库的 **Actions → Build language helper** 中下载 `ValorantLanguageHelper-windows` 构建产物并解压，右键 `ValorantLanguageHelper.exe` 选择“以管理员身份运行”，然后打开游戏登录器。该版本已包含 Python 和 mitmproxy，无需另外安装；首次使用仍需按下方步骤手动配置 mitmproxy 根证书。EXE 不会自动安装或信任证书。
+在 GitHub 仓库的 **Actions → Build language helper** 中下载 `ValorantLanguageHelper-windows` 构建产物并解压，右键 `ValorantLanguageHelper.exe` 选择“以管理员身份运行”，然后打开游戏登录器。该版本已包含 Python 和 mitmproxy，无需另外安装。
+
+首次运行会显示根证书指纹，并询问是否将 mitmproxy 根证书安装到**当前 Windows 用户**的受信任根证书存储；输入 `Y` 确认后会自动安装。根证书可用于信任该代理签发的 HTTPS 证书，因此请只在自己的电脑上确认安装。要移除该证书，以管理员身份运行：
+
+```powershell
+.\ValorantLanguageHelper.exe --remove-certificate
+```
 
 > 构建产物由 Windows CI 生成。首次使用前请确认下载来源为本项目仓库，并遵守游戏服务条款。
 

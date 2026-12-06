@@ -32,6 +32,8 @@ jobs:
           --collect-all cryptography
           --copy-metadata mitmproxy
           language_launcher.py
+      - name: Smoke test executable
+        run: .\dist\ValorantLanguageHelper.exe --remove-certificate
       - uses: actions/upload-artifact@v4
         with:
           name: ValorantLanguageHelper-windows
